@@ -55,7 +55,7 @@ class PostsController < ApplicationController
   end
 
   def authorize_user!
-    unless @post.user == current_user
+    unless @post.user == current_user || current_user.admin?
       redirect_to posts_path, alert: "你没有权限操作别人的文章！"
     end
   end

@@ -3,6 +3,11 @@
     <%= link_to "首页", pages_index_path %>
     <%= link_to "文章列表", posts_path %>
     <%= link_to "班级信息", pages_class_info_path %>
+    <% if user_signed_in? %>
+      <%if current_user.admin? %>
+        <%= link_to "管理审核", users_path %>
+      <% end %>
+    <% end %>
   </div>
   <div style="display: flex">
     <% if user_signed_in? %>
