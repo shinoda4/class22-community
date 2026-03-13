@@ -1,0 +1,21 @@
+
+<%= form_with model: post do |form|%>
+
+  <% if form.object.errors.any? %>
+    <p class="error"><%= form.object.errors.full_messages.first %></p>
+  <% end %>
+
+  <div>
+    <%= form.label :title, "标题", style: "display: block"%>
+    <%= form.text_field :title %>
+  </div>
+
+  <div>
+    <%= form.label :content, "文章内容", style: "display: block" %>
+    <%= form.rich_textarea :content %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

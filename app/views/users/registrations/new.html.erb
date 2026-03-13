@@ -1,0 +1,39 @@
+<h2>注册</h2>
+
+<%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+  <%= render "users/shared/error_messages", resource: resource %>
+
+  <div class="field">
+    <p><%= f.label :username, "用户名" %></p>
+    <p><%= f.text_field :username, autofocus: true, autocomplete: "username" %></p>
+  </div>
+
+  <div class="field">
+    <p><%= f.label :email, "邮箱" %></p>
+    <p><%= f.email_field :email, autofocus: true, autocomplete: "email" %></p>
+  </div>
+
+  <div class="field">
+    <p><%= f.label :realname, "真实姓名" %></p>
+    <p><%= f.text_field :realname, autofocus: true, autocomplete: "realname" %></p>
+  </div>
+
+  <div class="field">
+    <p><%= f.label :password, "密码" %></p>
+    <% if @minimum_password_length %>
+      <p><em>(<%= @minimum_password_length %> characters minimum)</em></p>
+    <% end %>
+    <p><%= f.password_field :password, autocomplete: "new-password" %></p>
+  </div>
+
+  <div class="field">
+    <p><%= f.label :password_confirmation, "确认密码" %></p>
+    <p><%= f.password_field :password_confirmation, autocomplete: "new-password" %></p>
+  </div>
+
+  <div class="actions">
+    <%= f.submit "Sign up" %>
+  </div>
+<% end %>
+
+<%= render "users/shared/links" %>

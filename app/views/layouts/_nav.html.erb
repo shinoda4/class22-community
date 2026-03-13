@@ -1,0 +1,15 @@
+<nav style="display: flex; justify-content: space-between">
+  <div>
+    <%= link_to "首页", pages_index_path %>
+    <%= link_to "文章列表", posts_path %>
+    <%= link_to "班级信息", pages_class_info_path %>
+  </div>
+  <div style="display: flex">
+    <% if user_signed_in? %>
+      <%= current_user.username %>
+      <%= button_to "登出", destroy_user_session_path, :method => :delete, style: "display:block" %>
+    <% else %>
+      匿名用户 Anonymous <%= link_to "登陆", new_user_session_path %>
+    <% end %>
+  </div>
+</nav>

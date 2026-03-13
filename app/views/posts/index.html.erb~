@@ -1,0 +1,15 @@
+<h1>文章列表</h1>
+
+<% if user_signed_in? %>
+  <%= link_to "新文章", new_post_path %>
+<% end %>
+
+
+<% @posts.each do |post| %>
+  <div>
+
+    <%= link_to post.title, post %>
+
+    Created by <%=post.author_name %> at <%= post.created_at %>
+  </div>
+<% end %>
