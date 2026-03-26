@@ -8,7 +8,73 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+@import url('https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@200..900&family=Playwrite+US+Trad:wght@100..400&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
 
-body{
+@font-face {
+    font-family: 'Canger';
+    src: url('canger05-W04.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+}
+
+.im-fell-english-regular {
+    font-family: "IM Fell English", serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.im-fell-english-regular-italic {
+    font-family: "IM Fell English", serif;
+    font-weight: 400;
+    font-style: italic;
+}
+
+.space-mono-regular {
+    font-family: "Space Mono", monospace;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.space-mono-bold {
+    font-family: "Space Mono", monospace;
+    font-weight: 700;
+    font-style: normal;
+}
+
+.space-mono-regular-italic {
+    font-family: "Space Mono", monospace;
+    font-weight: 400;
+    font-style: italic;
+}
+
+.space-mono-bold-italic {
+    font-family: "Space Mono", monospace;
+    font-weight: 700;
+    font-style: italic;
+}
+
+.ma-shan-zheng-regular {
+    font-family: "Ma Shan Zheng", cursive;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.noto-serif-sc {
+    font-family: "Noto Serif SC", serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.playwrite-us-trad {
+    font-family: "Playwrite US Trad", cursive;
+    font-optical-sizing: auto;
+    font-weight: 300;
+    font-style: normal;
+}
+
+body {
+    font-size: 1.25rem;
+    font-family: "Noto Serif SC", sans-serif;
     padding: 2em;
 }

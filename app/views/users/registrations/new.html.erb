@@ -5,7 +5,15 @@
 
   <div class="field">
     <p><%= f.label :username, "用户名" %></p>
-    <p><%= f.text_field :username, autofocus: true, autocomplete: "username" %></p>
+    <p>
+      <%= f.text_field :username,
+                       autofocus: true,
+                       autocomplete: "username",
+                       placeholder: "仅限英文或数字",
+                       pattern: "[A-Za-z0-9]+",
+                       title: "只能输入英文字母和数字",
+                       oninput: "this.value = this.value.replace(/[^a-zA-Z0-9]/g, '')" %>
+    </p>
   </div>
 
   <div class="field">

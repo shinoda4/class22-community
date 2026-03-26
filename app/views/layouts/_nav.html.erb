@@ -1,20 +1,22 @@
-<nav style="display: flex; justify-content: space-between">
-  <div>
+<nav style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 10px; align-items: center; border-bottom: 1px solid #eee;">
+
+  <div style="display: flex; flex-wrap: wrap; gap: 15px;">
     <%= link_to "首页", pages_index_path %>
     <%= link_to "文章列表", posts_path %>
     <%= link_to "班级信息", pages_class_info_path %>
-    <% if user_signed_in? %>
-      <%if current_user.admin? %>
-        <%= link_to "管理审核", users_path %>
-      <% end %>
+    <% if user_signed_in? && current_user.admin? %>
+      <%= link_to "管理审核", users_path %>
     <% end %>
   </div>
-  <div style="display: flex">
+
+  <div style="display: flex; align-items: center; gap: 10px; margin-left: auto;">
     <% if user_signed_in? %>
-      <%= current_user.username %>
-      <%= button_to "登出", destroy_user_session_path, :method => :delete, style: "display:block" %>
+      <span style="font-weight: bold;"><%= link_to current_user.username, user_path(current_user), data: {turbo: false} %></span>
+      <%= button_to "登出", destroy_user_session_path, method: :delete, style: "padding: 5px 10px; cursor: pointer" %>
     <% else %>
-      匿名用户 Anonymous <%= link_to "登陆", new_user_session_path %>
+      <span style="font-size: 0.9em; color: #666;">匿名用户</span>
+      <%= link_to "登录", new_user_session_path %>
     <% end %>
   </div>
+
 </nav>

@@ -5,6 +5,10 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable
   has_many :posts
 
+  validates :username, format: {
+    with: /\A[a-zA-Z0-9]+\z/,
+    message: "只能包含英文字母"
+  }
   def active_for_authentication?
     super && approved?
   end

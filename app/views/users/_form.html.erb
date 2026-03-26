@@ -1,0 +1,31 @@
+
+<%= form_with model: user do |form|%>
+
+  <% if form.object.errors.any? %>
+    <p class="error"><%= form.object.errors.full_messages.first %></p>
+  <% end %>
+
+  <div>
+    <%= form.label :username, "用户名", style: "display: block"%>
+    <%= form.text_field :username %>
+  </div>
+
+  <div>
+    <%= form.label :username, "邮箱", style: "display: block"%>
+    <%= form.text_field :email %>
+  </div>
+
+  <div>
+    <%= form.label :realname, "真实姓名", style: "display: block"%>
+    <%= form.text_field :realname %>
+  </div>
+
+  <div>
+    <%= form.label :nickname, "昵称", style: "display: block"%>
+    <%= form.text_field :nickname %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

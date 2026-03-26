@@ -1,6 +1,8 @@
 
 <%= render "posts/post", post: @post %>
 
+<hr/>
+
 <% if current_user != nil %>
   <% if @post.user == current_user || current_user.admin %>
     <%= link_to "编辑文章", edit_post_path(@post) %>

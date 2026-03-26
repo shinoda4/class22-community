@@ -1,11 +1,14 @@
-
-
 <h2>
   <%= post.title %>
 </h2>
 
 <label>Author</label>
-<em><%= post.author_name %></em>
+<% if post.user %>
+  <em><%= link_to post.author_name, user_path(post.user) %></em>
+<% else %>
+  <em>匿名用户</em>
+<% end %>
+
 
 <p style="">
   <%= post.content %>

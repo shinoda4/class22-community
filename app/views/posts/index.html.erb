@@ -8,6 +8,11 @@
   <div>
     <%= link_to post.title, post %>
 
-    Created by <%=post.author_name %> at <%= post.created_at %>
+    <% if post.user %>
+      Created by <%= link_to post.author_name, user_path(post.user) %> at <%= post.created_at %>
+    <% else %>
+      Created by 匿名用户 (Anonymous) at <%= post.created_at %>
+    <% end %>
+
   </div>
 <% end %>
