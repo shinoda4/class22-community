@@ -9,7 +9,10 @@ Rails.application.routes.draw do
     registrations: "users/registrations"
   }
   resources :users, only: [:show, :edit, :update], controller: "users"
+  resources :photos
+  resources :upload_files
   scope :admin do
+    resources :site_settings, only: [:index, :edit, :update]
     resources :users, only: [:index] do
       member do
         patch :approve

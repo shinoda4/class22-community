@@ -1,0 +1,7 @@
+
+<%= link_to "上传文件", new_upload_file_path, style: "display: block;" %>
+
+<% @upload_files.each do |file| %>
+  <%= file.id %>
+  <%= link_to JSON.parse(file.file_data)["id"], file.file_url %>
+<% end %>

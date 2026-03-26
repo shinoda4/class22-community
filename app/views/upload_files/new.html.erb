@@ -1,0 +1,5 @@
+<%= form_for @file do |f| %>
+  <%= f.hidden_field :file, value: @file.cached_file_data, id: nil %>
+  <%= f.file_field :file %>
+  <%= f.submit %>
+<% end %>

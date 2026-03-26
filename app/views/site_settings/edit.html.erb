@@ -1,0 +1,15 @@
+<h2>编辑图片：<%= @setting.label %></h2>
+
+<%= form_with(model: @setting) do |f| %>
+  <div class="field">
+    <p>当前图片：</p>
+    <%= image_tag @setting.image if @setting.image.attached? %>
+  </div>
+
+  <div class="field">
+    <%= f.label :image, "选择新图片" %>
+    <%= f.file_field :image %>
+  </div>
+
+  <%= f.submit "保存更新" %>
+<% end %>

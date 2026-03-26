@@ -1,0 +1,7 @@
+<%= link_to "上传图片", new_photo_path, style: "display: block;" %>
+
+<% @photos.each do |photo| %>
+  <%= photo.id %>
+  <%= link_to JSON.parse(photo.image_data)["id"], photo.image_url %>
+  <%#= image_tag photo.image_url %>
+<% end %>

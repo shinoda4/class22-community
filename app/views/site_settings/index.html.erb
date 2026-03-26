@@ -1,0 +1,28 @@
+<h1>网站图片配置</h1>
+
+<table class="table">
+  <thead>
+  <tr>
+    <th>位置标识 (Key)</th>
+    <th>描述 (Label)</th>
+    <th>当前图片预览</th>
+    <th>操作</th>
+  </tr>
+  </thead>
+  <tbody>
+  <% @settings.each do |setting| %>
+    <tr>
+      <td><code><%= setting.key %></code></td>
+      <td><%= setting.label %></td>
+      <td>
+        <% if setting.image.attached? %>
+          <%= image_tag setting.image.variant(resize_to_limit: [100, 100]) %>
+        <% else %>
+          <span class="text-muted">暂无图片</span>
+        <% end %>
+      </td>
+      <td><%= link_to '更换图片', edit_site_setting_path(setting) %></td>
+    </tr>
+  <% end %>
+  </tbody>
+</table>

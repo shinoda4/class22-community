@@ -69,3 +69,5 @@ gem "devise", "~> 5.0"
 gem 'lexxy', '~> 0.1.26.beta' # Need to specify the version since it's a pre-release
 
 
+
+gem "shrine", "~> 3.6"

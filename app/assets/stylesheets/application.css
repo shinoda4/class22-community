@@ -78,3 +78,8 @@ body {
     font-family: "Noto Serif SC", sans-serif;
     padding: 2em;
 }
+
+img{
+    max-width: 100%;
+    height: auto;
+}
