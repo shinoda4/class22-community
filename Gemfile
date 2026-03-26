@@ -66,7 +66,7 @@ group :test do
 end
 
 gem "devise", "~> 5.0"
-gem 'lexxy', '~> 0.1.26.beta' # Need to specify the version since it's a pre-release
+gem 'lexxy', '~> 0.9.0.beta' # Need to specify the version since it's a pre-release
 
 
 
